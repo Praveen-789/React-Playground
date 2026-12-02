@@ -13,6 +13,10 @@ npm.cmd run dev
 
 Open the URL Vite prints. Build the static app with `npm.cmd run build`.
 
+## Install as an app
+
+Run `npm.cmd run build` followed by `npm.cmd run preview`. Open the preview URL in Chrome or Edge and use the browser's install option. For a hosted copy, serve the built `dist` folder over HTTPS. After the first online load finishes, lessons and the Training Room also work offline.
+
 ## What each lesson contains
 
 | Section | Purpose |
