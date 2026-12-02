@@ -128,21 +128,25 @@ export function TrainingRoom() {
         <span><strong className="text-lg">{allCards.length - known - review}</strong> not seen</span>
       </p>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {filters.map(item => (
-          <Button
-            key={item.id}
-            size="sm"
-            variant={item.id === filterId ? 'default' : 'outline'}
-            aria-pressed={item.id === filterId}
-            onClick={() => chooseFilter(item.id)}
-          >
-            {item.label}
-          </Button>
-        ))}
-        <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />
-        <Button size="sm" variant="ghost" onClick={() => restart(true)}>Shuffle</Button>
-        <Button size="sm" variant="ghost" onClick={resetProgress}>Reset progress</Button>
+      {/* Filters and actions are separate groups, so they wrap cleanly on narrow screens */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="group" aria-label="Show cards" className="flex flex-wrap gap-2">
+          {filters.map(item => (
+            <Button
+              key={item.id}
+              size="sm"
+              variant={item.id === filterId ? 'default' : 'outline'}
+              aria-pressed={item.id === filterId}
+              onClick={() => chooseFilter(item.id)}
+            >
+              {item.label}
+            </Button>
+          ))}
+        </div>
+        <div className="flex gap-1">
+          <Button size="sm" variant="ghost" onClick={() => restart(true)}>Shuffle</Button>
+          <Button size="sm" variant="ghost" onClick={resetProgress}>Reset progress</Button>
+        </div>
       </div>
 
       {card ? (

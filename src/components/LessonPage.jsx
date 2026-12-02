@@ -94,6 +94,30 @@ function InterviewQuestion({ question, number }) {
   )
 }
 
+const pagerLinkClass =
+  'flex min-w-0 flex-col gap-0.5 rounded-xl border bg-card px-4 py-3 shadow-sm hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+
+function LessonPager({ lessonId }) {
+  const index = lessons.findIndex(item => item.id === lessonId)
+  const previous = lessons[index - 1]
+  const next = lessons[index + 1]
+
+  return (
+    <nav aria-label="Previous and next lesson" className="grid gap-3 sm:grid-cols-2">
+      {previous ? (
+        <a href={'#' + previous.id} rel="prev" className={pagerLinkClass}>
+          <span className="text-xs text-muted-foreground">← Previous</span>
+          <span className="truncate font-medium">{previous.title}</span>
+        </a>
+      ) : <span className="hidden sm:block" />}
+      <a href={next ? '#' + next.id : '#training'} rel="next" className={pagerLinkClass + ' sm:items-end sm:text-right'}>
+        <span className="text-xs text-muted-foreground">Next →</span>
+        <span className="truncate font-medium">{next ? next.title : 'Training Room'}</span>
+      </a>
+    </nav>
+  )
+}
+
 export function LessonPage({ lesson, completed, onToggleCompleted }) {
   const related = lessons.filter(item => lesson.related?.includes(item.id))
 
@@ -197,6 +221,8 @@ export function LessonPage({ lesson, completed, onToggleCompleted }) {
           </p>
         )}
       </footer>
+
+      <LessonPager lessonId={lesson.id} />
     </article>
   )
 }
